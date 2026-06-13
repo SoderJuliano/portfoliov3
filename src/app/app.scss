@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* Reserva espaço para as seções @defer não carregadas,
+   para as âncoras do menu funcionarem antes do conteúdo baixar. */
+.defer-placeholder {
+  min-height: 60vh;
+}

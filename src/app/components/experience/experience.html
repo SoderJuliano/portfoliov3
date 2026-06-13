@@ -1,0 +1,38 @@
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section-label" appReveal>{{ lang.t('exp.label') }}</p>
+    <h2 class="section-title" appReveal>{{ lang.t('exp.title') }}</h2>
+
+    <ol class="timeline">
+      @for (item of items; track item.roleKey) {
+        <li class="entry" appReveal [revealDelay]="$index * 0.12">
+          <div class="marker" [class.current]="item.current" aria-hidden="true"></div>
+
+          <article class="card glass" [class.highlight]="item.current">
+            <header class="card-header">
+              <div>
+                <h3 class="role">{{ lang.t(item.roleKey) }}</h3>
+                <p class="company">
+                  @if (item.link) {
+                    <a [href]="item.link" target="_blank" rel="noopener">
+                      {{ item.company ?? lang.t(item.companyKey!) }}
+                    </a>
+                  } @else {
+                    {{ item.company ?? lang.t(item.companyKey!) }}
+                  }
+                </p>
+              </div>
+              <span class="period">
+                {{ item.period }}
+                @if (item.current) {
+                  <span class="now-badge">{{ lang.t('exp.current') }}</span>
+                }
+              </span>
+            </header>
+            <p class="desc">{{ lang.t(item.descKey) }}</p>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-overlay"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-purple"></div>
+    <div class="particles">
+      @for (p of [].constructor(18); track $index) {
+        <span class="particle"></span>
+      }
+    </div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="greeting">{{ lang.t('hero.greeting') }}</p>
+
+      <h1 class="name">
+        Juliano <span class="text-gradient">Soder</span>
+      </h1>
+
+      <p class="typed-line">
+        <span class="typed">{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
+      </p>
+
+      <p class="tagline">{{ lang.t('hero.tagline') }}</p>
+
+      <div class="ctas">
+        <a href="#projects" class="btn btn-primary">{{ lang.t('hero.cta.projects') }}</a>
+        <a [href]="links.github" target="_blank" rel="noopener" class="btn btn-ghost">
+          {{ lang.t('hero.cta.github') }}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-photo" aria-hidden="true">
+      <div class="photo-ring"></div>
+      <div class="photo-glow"></div>
+      <img
+        src="/images/hero-cutout.webp"
+        alt="Juliano Soder"
+        width="500"
+        height="500"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="photo-base"></div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-indicator" [attr.aria-label]="lang.t('hero.scroll')">
+    <span class="scroll-text">{{ lang.t('hero.scroll') }}</span>
+    <span class="chevron"></span>
+  </a>
+</section>

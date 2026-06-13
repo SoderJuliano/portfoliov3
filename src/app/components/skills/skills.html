@@ -1,0 +1,25 @@
+<section class="section skills" id="skills">
+  <div class="container">
+    <p class="section-label" appReveal>{{ lang.t('skills.label') }}</p>
+    <h2 class="section-title" appReveal>{{ lang.t('skills.title') }}</h2>
+
+    <div class="skills-grid">
+      @for (cat of categories; track cat.labelKey) {
+        <div class="category glass reveal-scale" appReveal [revealDelay]="$index * 0.08">
+          <h3 class="category-title">
+            <span class="category-index">0{{ $index + 1 }}</span>
+            {{ lang.t(cat.labelKey) }}
+          </h3>
+          <ul class="skill-list">
+            @for (skill of cat.skills; track skill) {
+              <li class="skill">
+                <span class="skill-dot" aria-hidden="true"></span>
+                {{ skill }}
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

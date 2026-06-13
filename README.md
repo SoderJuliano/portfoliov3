@@ -1,59 +1,50 @@
-# PortfolioV3
+# Portfolio V3 — Juliano Soder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.1.
+Terceira versão do meu portfolio. Tema **"Deep Ocean Code"** — escuro, ciano elétrico e roxo tech, com animações em CSS puro, smooth scroll e foco em performance.
 
-## Development server
+**Anteriores:** [v1](https://julianoportfolio.netlify.app) · [v2](https://juliano-soder.netlify.app)
 
-To start a local development server, run:
+## Stack
 
-```bash
-ng serve
-```
+- **Angular 22** — standalone, **signals**, **zoneless**, sem Router (single-page)
+- **SCSS** com design tokens em CSS custom properties (sem framework de UI)
+- **`@defer`** nativo para code-splitting por seção (carrega ao entrar na viewport)
+- **IntersectionObserver** para os reveals de scroll
+- Projetos curados em `profile.ts` (sem dependência de API externa)
+- Contato dispara email via backend próprio (`abra-api.top`, hospedado na Oracle)
+- **sharp** para gerar as imagens WebP otimizadas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Zero dependências de runtime além do próprio Angular — animações, cursor de partículas, typewriter e smooth scroll são todos feitos à mão.
 
-## Code scaffolding
+## Desenvolvimento
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+> Requer Node 24.16+ (veja `.nvmrc`). Use `nvm use` antes dos comandos.
 
 ```bash
-ng generate --help
+npm install
+npm start          # servidor de dev em http://localhost:4200
+npm run build      # build de produção em dist/portfolio-v3/browser
+npm test           # testes unitários (vitest)
+npm run images     # regenera os WebP de /assets para /public/images
 ```
 
-## Building
+## Conteúdo
 
-To build the project run:
+Edite **`src/app/data/profile.ts`** para atualizar links, skills e experiências —
+os componentes consomem esse arquivo. Os textos (PT/EN) ficam em
+**`src/app/core/language.service.ts`**.
 
-```bash
-ng build
-```
+As fotos originais estão em `/assets`; rode `npm run images` para gerar as versões
+otimizadas em `/public/images`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Deploy (Netlify)
 
-## Running unit tests
+`netlify.toml` já está configurado: comando de build, publish dir, redirect SPA e
+headers de cache (1 ano para JS/CSS com hash, 30 dias para imagens). Basta conectar
+o repositório. O formulário de contato não depende do Netlify — chama o backend
+`CONTACT_ENDPOINT` (definido em `profile.ts`) direto do navegador.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Pendências (TODOs no código)
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Confirmar a URL do **LinkedIn** em `profile.ts`
+- Ajustar os **períodos** das experiências em `profile.ts`

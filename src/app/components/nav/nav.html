@@ -1,0 +1,36 @@
+<header class="nav">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="container nav-inner">
+    <a href="#top" class="logo" (click)="closeMenu()">
+      <span class="logo-bracket">&lt;</span>JS<span class="logo-cursor">_</span><span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <nav class="links" [class.open]="menuOpen()" aria-label="principal">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">
+          <span class="link-index">0{{ $index + 1 }}.</span>
+          {{ lang.t(link.key) }}
+        </a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button class="lang-toggle" (click)="lang.toggle()" [attr.aria-label]="'Idioma: ' + lang.lang()">
+        <span [class.active]="lang.lang() === 'pt'">PT</span>
+        <span class="sep">/</span>
+        <span [class.active]="lang.lang() === 'en'">EN</span>
+      </button>
+
+      <button
+        class="burger"
+        [class.open]="menuOpen()"
+        (click)="toggleMenu()"
+        aria-label="menu"
+        [attr.aria-expanded]="menuOpen()"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
