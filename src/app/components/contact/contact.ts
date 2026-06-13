@@ -21,6 +21,8 @@ export class Contact {
   protected name = '';
   protected email = '';
   protected message = '';
+  /** Honeypot: campo oculto que só bots preenchem. Humano deixa vazio. */
+  protected website = '';
 
   /**
    * Dispara o email pelo backend Oracle (abra-api.top).
@@ -30,6 +32,14 @@ export class Contact {
   protected async submit(event: Event): Promise<void> {
     event.preventDefault();
     if (this.state() === 'sending') return;
+
+    // Honeypot preenchido = bot. Finge sucesso e não chama a API.
+    if (this.website.trim() !== '') {
+      this.state.set('success');
+      this.name = this.email = this.message = '';
+      return;
+    }
+
     this.state.set('sending');
 
     const subject = `Contato do portfolio - ${this.name} (${this.email})`;

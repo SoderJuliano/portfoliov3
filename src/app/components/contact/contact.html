@@ -39,6 +39,13 @@
       </div>
 
       <form class="form glass reveal-right" appReveal (submit)="submit($event)">
+        <!-- Honeypot anti-bot: oculto dos humanos, ignorado por leitores de tela.
+             Se vier preenchido, o submit() trata como bot e descarta. -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Não preencha este campo</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" [(ngModel)]="website" />
+        </div>
+
         <div class="field">
           <label for="name">{{ lang.t('contact.name') }}</label>
           <input id="name" name="name" type="text" required [(ngModel)]="name" autocomplete="name" />

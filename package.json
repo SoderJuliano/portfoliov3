@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "images": "node tools/optimize-images.mjs",
+    "favicon": "node tools/make-favicon.mjs",
     "test": "ng test"
   },
   "private": true,
